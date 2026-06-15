@@ -1,0 +1,49 @@
+nav {
+  background-color: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 165px;
+  height: 96px;
+}
+
+.logout-btn {
+  background-color: #f7931e;
+  font-size: 12px;
+  border: 0;
+  font-weight: 500;
+  color: #ffffff;
+  font-family: 'Inter';
+  border-radius: 8px;
+  cursor: pointer;
+  height: 32px;
+}
+
+.link-edit {
+  text-decoration: none;
+}
+
+.login-tasty {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-size: 24px;
+  min-width: 400px;
+}
+
+.navbar-list {
+  list-style-type: none;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-logo {
+  height: 39px;
+  width: 49px;
+}

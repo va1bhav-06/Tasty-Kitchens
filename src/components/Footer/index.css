@@ -1,0 +1,31 @@
+footer {
+  color: #ffffff;
+  background-color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+.footer-img-container {
+  display: flex;
+  align-items: center;
+}
+
+.footer-icons-container {
+  display: flex;
+  gap: 30px;
+}
+
+.footer-login-tasty {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-contact-us {
+  font-size: 24px;
+  font-weight: 400;
+  font-family: 'DM Sans';
+  text-align: center;
+}

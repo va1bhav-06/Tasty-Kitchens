@@ -1,0 +1,13 @@
+.container {
+  padding: 40px;
+  background: #ffffff;
+}
+
+.slick-slide img {
+  margin: auto;
+}
+
+.react-slick-offer-img {
+  height: 320px;
+  border-radius: 8px;
+}

@@ -1,0 +1,118 @@
+.restaurant-details-success-view-container {
+  height: 372.517333984375px;
+  background-color: #333333;
+  background-image: url('https://res.cloudinary.com/deejwsc4b/image/upload/v1781175392/restaurant_details_bg_kfvpsf.png');
+  background-size: cover;
+  padding: 20px 50px;
+}
+
+.restaurant-details-img {
+  width: 445px;
+  border-radius: 8px;
+  height: 280px;
+}
+
+.restaurant-details {
+  display: flex;
+  gap: 20px;
+}
+
+.restaurant-details-name {
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.restaurant-details-family {
+  font-family: 'Roboto';
+  color: #ffffff;
+}
+
+.restaurant-details-location {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.restaurant-details-rating-price-container {
+  display: flex;
+  gap: 30px;
+  font-family: 'DM Sans';
+}
+
+.seperator {
+  border-left: 1px solid #e2e8f0;
+}
+
+.restaurant-details-rating-container {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.restaurant-details-common-rating-count {
+  font-weight: 400;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.food-add-btn {
+  border: 2px solid #ffa412;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Inter';
+  background-color: transparent;
+  color: #ffa412;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.food-rating-number {
+  font-weight: 700;
+  font-size: 14px;
+  color: #0a1f44;
+}
+
+.food-name {
+  font-size: 18px;
+  color: #334155;
+  font-weight: 700;
+}
+
+.food-price {
+  font-size: 16px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.food-container {
+  font-family: 'DM Sans';
+}
+
+.food-item-container {
+  flex-basis: 45%;
+  flex-grow: 1;
+  display: flex;
+  gap: 20px;
+}
+
+.food-items-list-container {
+  display: flex;
+  list-style-type: none;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 20px 50px;
+}
+
+.food-img {
+  height: 150px;
+  width: 255px;
+  border-radius: 8px;
+}

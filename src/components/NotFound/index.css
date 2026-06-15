@@ -1,0 +1,22 @@
+.notfound-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.notfound-desc {
+  font-weight: 400;
+  font-size: 20px;
+  color: #475569;
+  font-family: 'DM Sans';
+}
+
+.notfound-heading {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.notfound-sub-container {
+  text-align: center;
+}
