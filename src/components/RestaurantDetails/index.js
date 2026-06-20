@@ -5,6 +5,7 @@ import {FaStar} from 'react-icons/fa'
 import Navbar from '../Navbar'
 import Footer from '../Footer'
 import LoadingView from '../LoadingView'
+import UpdatedCartContext from '../../context/UpdateCartContext'
 import './index.css'
 
 const apiStatus = {
@@ -16,61 +17,82 @@ const apiStatus = {
 const Food = ({food}) => {
   const [isAddedToCart, addToCart] = useState(false)
   const {imageUrl, name, rating, cost, foodType, id} = food
-  const cartData = JSON.parse(localStorage.getItem('cartData'))
-  let quantity = 0
-
-  const addItemToCart = () => {
-    addToCart(prevState => !prevState)
-    const data = {
-      cost,
-      quantity: 1,
-      id,
-      imageUrl,
-      name,
-    }
-    const exisingItem = JSON.parse(localStorage.getItem('cartData'))
-    if (exisingItem !== null) {
-      const updatedCartItem = [...exisingItem, data]
-      localStorage.setItem('cartData', JSON.stringify(updatedCartItem))
-    } else localStorage.setItem('cartData', JSON.stringify([data]))
-  }
-
-  if (localStorage.getItem('cartData') !== null) {
-    const existFood = cartData.find(item => item.id === id)
-    if (existFood !== undefined) quantity = existFood.quantity
-  }
 
   return (
-    <li className="food-item-container" testid="foodItem">
-      <img src={imageUrl} className="food-img" alt="" />
-      <div className="food-container">
-        <p className="food-name">{name}</p>
-        <p className="food-price">&#8377; {cost}</p>
-        <div>
-          <div className="food-rating">
-            <span>
-              <FaStar color="#FFCC00" size={15} />
-            </span>
-            <span className="food-rating-number">{rating}</span>
-          </div>
-        </div>
-        {quantity !== 0 ? (
-          <div className="row quantity-change-btn">
-            <button>-</button>
-            <span>{quantity}</span>
-            <button>+</button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            className="food-add-btn"
-            onClick={addItemToCart}
-          >
-            ADD
-          </button>
-        )}
-      </div>
-    </li>
+    <UpdatedCartContext.Consumer>
+      {value => {
+        const {
+          decrementQuantity,
+          incrementQuantity,
+          updateCartState,
+          cartItem,
+        } = value
+
+        const updateState = data => updateCartState(data)
+
+        let quantity = 0
+
+        const addItemToCart = () => {
+          addToCart(prevState => !prevState)
+
+          const data = {
+            cost,
+            quantity: 1,
+            id,
+            imageUrl,
+            name,
+          }
+
+          updateState(data)
+
+          if (cartItem !== null) {
+            const updatedCartItem = [...cartItem, data]
+            localStorage.setItem('cartData', JSON.stringify(updatedCartItem))
+          } else localStorage.setItem('cartData', JSON.stringify([data]))
+        }
+
+        if (Array.isArray(cartItem)) {
+          const existFood = cartItem.find(item => item.id === id)
+          if (existFood !== undefined) quantity = existFood.quantity
+        }
+
+        const decrementClicked = () => decrementQuantity(id, quantity)
+        const incrementClicked = () => incrementQuantity(id)
+
+        return (
+          <li className="food-item-container" testid="foodItem">
+            <img src={imageUrl} className="food-img" alt="" />
+            <div className="food-container">
+              <p className="food-name">{name}</p>
+              <p className="food-price">&#8377; {cost}</p>
+              <div>
+                <div className="food-rating">
+                  <span>
+                    <FaStar color="#FFCC00" size={15} />
+                  </span>
+                  <span className="food-rating-number">{rating}</span>
+                </div>
+              </div>
+              {quantity !== 0 ? (
+                <div className="row quantity-change-btn">
+                  <button onClick={decrementClicked}>-</button>
+                  <span>{quantity}</span>
+                  <button onClick={incrementClicked}>+</button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="food-add-btn"
+                  onClick={addItemToCart}
+                >
+                  ADD
+                </button>
+              )}
+            </div>
+          </li>
+        )
+      }}
+    </UpdatedCartContext.Consumer>
   )
 }
 

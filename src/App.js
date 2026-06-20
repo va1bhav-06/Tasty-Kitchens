@@ -22,7 +22,7 @@ const sortByOptions = [
 ]
 
 class App extends Component {
-  state = {cartItem: JSON.parse(localStorage.getItem('cartData'))}
+  state = {cartItem: JSON.parse(localStorage.getItem('cartData')) ? JSON.parse(localStorage.getItem('cartData')) : []}
 
   updateLocalStorage = () => {
     const {cartItem} = this.state
@@ -30,7 +30,14 @@ class App extends Component {
     else localStorage.setItem('cartData', JSON.stringify(cartItem))
   }
 
-  incremenetQunatity = () => {
+  updateCartState = data => {
+    const {cartItem} = this.state
+    if (cartItem !== null) {
+      this.setState(prevState => ({cartItem: [...prevState.cartItem, data]}))
+    } else this.setState({cartItem: data})
+  }
+
+  incrementQuantity = id => {
     this.setState(
       prevState => ({
         cartItem: prevState.cartItem.map(item => {
@@ -40,11 +47,11 @@ class App extends Component {
           return item
         }),
       }),
-      () => this.updatedLocalStorage(),
+      () => this.updateLocalStorage(),
     )
   }
 
-  decrementQuantity = () => {
+  decrementQuantity = (id, quantity) => {
     if (quantity > 1) {
       this.setState(
         prevState => ({
@@ -55,14 +62,14 @@ class App extends Component {
             return item
           }),
         }),
-        () => this.updatedLocalStorage(),
+        () => this.updateLocalStorage(),
       )
     } else
       this.setState(
         prevState => ({
           cartItem: prevState.cartItem.filter(item => item.id !== id),
         }),
-        () => this.updatedLocalStorage(),
+        () => this.updateLocalStorage(),
       )
   }
 
@@ -73,6 +80,7 @@ class App extends Component {
         value={{
           cartItem,
           updateLocalStorage: this.updateLocalStorage,
+          updateCartState: this.updateCartState,
           decrementQuantity: this.decrementQuantity,
           incrementQuantity: this.incrementQuantity,
         }}
